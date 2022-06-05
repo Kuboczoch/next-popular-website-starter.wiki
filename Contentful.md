@@ -179,7 +179,7 @@ module.exports = function () {
 
 In this script, we are using a couple of envs that you can get from the contentful service.
 
-# Usage on the final page
+## Usage on the final page
 
 You can use `getStaticProps` to query contentful on the initial build:
 
@@ -203,7 +203,7 @@ Easy to use 🌈
 
 Flexible ⭐ 
 
-# Environmental variables
+## Environmental variables
 Filled with example data for context:
 ```
 CONTENTFUL_SPACE_ID=gdewij512zpj
