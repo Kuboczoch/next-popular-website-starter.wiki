@@ -117,7 +117,7 @@ import type {
   IExampleButton,
 } from '$/types/generated/contentful'
 
-import getContentfulData from '../getManyContentfulData'
+import getManyContentfulData from '../getManyContentfulData'
 import getOneContentfulData from '../getOneContentfulData'
 
 export interface IExampleLayoutData {
