@@ -111,16 +111,16 @@ The way we are splitting this so much is because it will become much more readab
 ### `getLayoutData.ts`
 ```ts
 import type {
-  IExampleLayout,
-  IExampleHeader,
-  IExampleFooter,
-  IExampleButton,
+  ILayout,
+  IHeader,
+  IFooter,
+  IButton,
 } from '$/types/generated/contentful'
 
 import getManyContentfulData from '../getManyContentfulData'
 import getOneContentfulData from '../getOneContentfulData'
 
-export interface IExampleLayoutData {
+export interface ILayoutData {
   layout: ILayout
   header: IHeader
   footer: IFooter
