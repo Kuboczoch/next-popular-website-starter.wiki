@@ -145,7 +145,6 @@ const getLayoutData = async (): Promise<ILayoutData> => {
 
 export default getLayoutData
 ```
-To use contentful functionality you need an access key. Add `CONTENTFUL_ACCESS_TOKEN` to your `.env` file.
 
 ## Typescript
 
@@ -179,12 +178,6 @@ module.exports = function () {
 
 In this script, we are using a couple of envs that you can get from the contentful service.
 
-```
-CONTENTFUL_SPACE_ID=
-CONTENTFUL_MANAGEMENT_API_ACCESS_TOKEN=
-CONTENTFUL_ENVIRONMENT=
-```
-
 ## Usage on the final page
 
 You can use `getStaticProps` to query contentful on the initial build:
@@ -208,3 +201,12 @@ Plain and simple 🎉
 Easy to use 🌈  
 
 Flexible ⭐ 
+
+## Environmental variables
+Filled with example data for context:
+```
+CONTENTFUL_SPACE_ID=gdewij512zpj
+CONTENTFUL_ACCESS_TOKEN=RWpH4ANMXwFBDgh5jmlaC65qAeAtfGgZa_D5Pn2FtZY
+CONTENTFUL_MANAGEMENT_API_ACCESS_TOKEN=CGAAP-iYL24G_V-2BQ2kl_VJMlzXuTBHnHQiM6JCq4-kD9Jl4
+CONTENTFUL_ENVIRONMENT=master
+```
