@@ -17,7 +17,7 @@ Usually in your application you only need two ways to query your content models.
 
 First you need a universal function to query data:
 
-`getData.ts`
+### `getData.ts`
 ```ts
 import type { Entry } from 'contentful'
 
@@ -25,24 +25,24 @@ import type { CONTENT_TYPE } from '$/types/generated/contentful'
 
 const contentful = require('contentful')
 
+const spaceId = process.env.CONTENTFUL_SPACE_ID
+const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN
+
+if (!(spaceId && accessToken)) {
+  throw Error(
+    'Please configure your .env file with contentful or disable it for your project!',
+  )
+}
+
+const client = contentful.createClient({
+  space: spaceId,
+  accessToken: accessToken,
+})
+
 const getData = async (
   contentType: CONTENT_TYPE,
-): Promise<Entry<unknown>[]> => {
-  const spaceId = process.env.CONTENTFUL_SPACE_ID
-  const accessToken = process.env.CONTENTFUL_ACCESS_TOKEN
-
-  if (!(spaceId && accessToken)) {
-    throw Error(
-      'Please configure your .env file with contentful or disable it for your project!',
-    )
-  }
-
-  const client = contentful.createClient({
-    space: spaceId,
-    accessToken: accessToken,
-  })
-
-  const TypeEntries = await client.getEntries({
+): Promise<Entry<CONTENT_TYPE>[]> => {
+  const TypeEntries = await client.getEntries<CONTENT_TYPE>({
     content_type: contentType,
     include: 10,
   })
@@ -55,7 +55,7 @@ export default getData
 
 And then two ways for querying:
 
-`getOneContentfulData.ts`
+### `getOneContentfulData.ts`
 
 ```ts
 import type { CONTENT_TYPE } from '$/types/generated/contentful'
@@ -80,13 +80,13 @@ const getOneContentfulData = async <T>(
 
 export default getOneContentfulData
 ```
-`getManyContentfulData.ts`
+### `getManyContentfulData.ts`
 ```ts
 import type { CONTENT_TYPE } from '$/types/generated/contentful'
 
 import getData from './getData'
 
-const getContentfulData = async <T>(
+const getManyContentfulData = async <T>(
   contentType: CONTENT_TYPE,
 ): Promise<T[]> => {
   const data = await getData(contentType)
@@ -103,12 +103,12 @@ const getContentfulData = async <T>(
   )
 }
 
-export default getContentfulData
+export default getManyContentfulData
 ```
 
 The way we are splitting this so much is because it will become much more readable at the end. Your final data model would look like this:
 
-`getLayoutData.ts`
+### `getLayoutData.ts`
 ```ts
 import type {
   IExampleLayout,
@@ -157,10 +157,11 @@ yarn add --dev contentful-management contentful-typescript-codegen
 
 Add command to your package.json:
 ```
-"contentful-typescript-codegen": "contentful-typescript-codegen --output @types/generated/contentful.d.ts",
+"contentful-typescript-codegen": "contentful-typescript-codegen --output @types/generated/contentful.d.ts  && eslint --quiet --fix ./@types/generated/contentful.d.ts",
 ```
 
 Then your script file:
+### `getContentfulEnvironment.js`
 ```js
 require('dotenv').config()
 const contentfulManagement = require('contentful-management')
@@ -178,7 +179,7 @@ module.exports = function () {
 
 In this script, we are using a couple of envs that you can get from the contentful service.
 
-## Usage on the final page
+# Usage on the final page
 
 You can use `getStaticProps` to query contentful on the initial build:
 
@@ -202,7 +203,7 @@ Easy to use 🌈
 
 Flexible ⭐ 
 
-## Environmental variables
+# Environmental variables
 Filled with example data for context:
 ```
 CONTENTFUL_SPACE_ID=gdewij512zpj
